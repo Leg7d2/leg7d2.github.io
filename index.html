@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f3ef">
+  <meta name="description" content="BOWSIA STUDIO — простір догляду, естетики та красивого манікюру.">
+  <title>BOWSIA STUDIO — beauty in every detail</title>
+  <style>
+    :root {
+      --paper: #f8f3ef;
+      --cream: #eee4dc;
+      --rose: #d8aaa7;
+      --rose-dark: #9c6668;
+      --ink: #342b2a;
+      --muted: #817572;
+      --line: rgba(52,43,42,.16);
+      --white: #fffdfb;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .announcement { padding: 9px 16px; text-align: center; background: var(--ink); color: #fff8f4; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(248,243,239,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1240px; margin: auto; padding: 18px 5vw; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: var(--serif); font-size: 25px; letter-spacing: .16em; white-space: nowrap; }
+    .brand small { display: block; margin-top: 3px; font-family: var(--sans); font-size: 8px; letter-spacing: .42em; text-align: center; }
+    .nav-links { display: flex; gap: 30px; align-items: center; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--rose-dark); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; padding: 14px 22px; border: 1px solid var(--ink); background: var(--ink); color: white; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; transition: .25s; cursor: pointer; }
+    .nav-cta:hover, .button:hover { background: transparent; color: var(--ink); }
+    .menu-toggle { display: none; border: 0; background: none; font-size: 23px; color: var(--ink); }
+    .hero { min-height: 690px; display: grid; grid-template-columns: 1fr 1fr; max-width: 1440px; margin: auto; padding: 45px 5vw 75px; gap: 5vw; align-items: center; }
+    .eyebrow { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--rose-dark); }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(58px, 8vw, 112px); letter-spacing: .06em; line-height: .95; margin: 24px 0 20px; }
+    h1 span { display: block; font-size: .28em; letter-spacing: .32em; margin: 23px 0 0 8px; }
+    .hero-copy { max-width: 430px; color: var(--muted); font-family: var(--serif); font-size: 20px; line-height: 1.65; }
+    .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 34px; }
+    .text-link { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid var(--rose-dark); padding-bottom: 6px; }
+    .hero-visual { position: relative; min-height: 550px; background: #e7d8d0; overflow: hidden; }
+    .hero-visual:before { content: ""; position: absolute; inset: 7% 9% 7% 9%; border: 1px solid rgba(255,255,255,.7); z-index: 2; pointer-events: none; }
+    .hero-visual img { width: 100%; height: 550px; object-fit: cover; display: block; filter: saturate(.72); }
+    .hero-stamp { position: absolute; right: -17px; bottom: 42px; z-index: 3; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--rose-dark); font-family: var(--serif); font-size: 13px; text-align: center; line-height: 1.4; transform: rotate(9deg); }
+    .marquee { padding: 18px 0; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); white-space: nowrap; color: var(--rose-dark); font-family: var(--serif); font-size: 19px; letter-spacing: .14em; }
+    .marquee span { display: inline-block; padding-left: 35px; animation: drift 28s linear infinite; }
+    @keyframes drift { to { transform: translateX(-50%); } }
+    section { padding: 105px 5vw; }
+    .section-inner { max-width: 1160px; margin: auto; }
+    .section-heading { text-align: center; margin-bottom: 55px; }
+    h2 { font-family: var(--serif); font-size: clamp(38px, 5vw, 60px); font-weight: 400; margin: 15px 0; }
+    .section-heading p { max-width: 520px; margin: auto; color: var(--muted); line-height: 1.8; font-size: 13px; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%; align-items: center; }
+    .about-image { position: relative; background: var(--cream); padding: 0 0 35px 35px; }
+    .about-image img { width: 100%; height: 490px; object-fit: cover; display: block; }
+    .about-note { position: absolute; left: 0; bottom: 0; background: var(--rose); color: white; padding: 17px 25px; font-family: var(--serif); font-size: 17px; }
+    .about-copy h2 { text-align: left; }
+    .about-copy p { color: var(--muted); font-size: 14px; line-height: 1.95; }
+    .signature { margin-top: 30px; font-family: var(--serif); font-style: italic; color: var(--rose-dark); font-size: 25px; }
+    .services { background: var(--cream); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card { padding: 35px 28px; background: rgba(255,253,251,.65); border: 1px solid rgba(52,43,42,.1); min-height: 245px; }
+    .service-number { color: var(--rose-dark); font-family: var(--serif); font-size: 18px; }
+    .service-card h3 { margin: 28px 0 12px; font-family: var(--serif); font-weight: 400; font-size: 26px; }
+    .service-card p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .service-price { display: block; margin-top: 22px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .gallery-grid { display: grid; grid-template-columns: 1.1fr .9fr 1fr; gap: 15px; align-items: center; }
+    .gallery-grid img { width: 100%; height: 350px; object-fit: cover; display: block; }
+    .gallery-grid img:nth-child(2) { height: 430px; }
+    .quote { background: #e6d5d0; text-align: center; padding: 85px 5vw; }
+    .quote blockquote { max-width: 780px; margin: 20px auto; font-family: var(--serif); font-size: clamp(27px, 4vw, 43px); line-height: 1.4; font-weight: 400; }
+    .quote small { font-size: 9px; letter-spacing: .25em; text-transform: uppercase; color: var(--rose-dark); }
+    .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: start; }
+    .booking-copy p { color: var(--muted); line-height: 1.9; font-size: 13px; max-width: 420px; }
+    .contact-list { margin-top: 35px; display: grid; gap: 17px; font-size: 12px; }
+    .contact-list span { display: block; color: var(--rose-dark); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 5px; }
+    form { display: grid; gap: 17px; }
+    label { display: grid; gap: 8px; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    input, select, textarea { width: 100%; border: 0; border-bottom: 1px solid var(--line); padding: 12px 0; background: transparent; color: var(--ink); font: 14px var(--sans); outline: none; border-radius: 0; }
+    input:focus, select:focus, textarea:focus { border-color: var(--rose-dark); }
+    textarea { min-height: 80px; resize: vertical; }
+    form .button { margin-top: 8px; width: fit-content; }
+    .form-note { font-size: 10px; color: var(--muted); line-height: 1.6; }
+    footer { background: var(--ink); color: var(--paper); padding: 48px 5vw 25px; }
+    .footer-inner { max-width: 1160px; margin: auto; display: flex; justify-content: space-between; gap: 30px; align-items: center; }
+    .footer-brand { font-family: var(--serif); letter-spacing: .2em; font-size: 27px; }
+    .footer-brand small { display: block; font-family: var(--sans); font-size: 8px; letter-spacing: .4em; margin-top: 5px; }
+    .footer-links { display: flex; gap: 22px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .copyright { max-width: 1160px; margin: 35px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.2); font-size: 9px; color: rgba(255,255,255,.55); letter-spacing: .08em; }
+    .bow { color: var(--rose-dark); font-size: 22px; }
+    @media (max-width: 800px) {
+      .nav { padding: 15px 6vw; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 25px 6vw; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 22px; }
+      .nav-links.open { display: flex; }
+      .hero { grid-template-columns: 1fr; padding-top: 55px; gap: 40px; }
+      .hero-visual, .hero-visual img { min-height: 0; height: 420px; }
+      .hero-copy { font-size: 18px; }
+      section { padding: 75px 6vw; }
+      .about-grid, .booking-grid { grid-template-columns: 1fr; gap: 50px; }
+      .about-image img { height: 390px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid img, .gallery-grid img:nth-child(2) { height: 260px; }
+      .gallery-grid img:last-child { display: none; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; }
+    }
+    @media (max-width: 430px) {
+      h1 { font-size: 60px; }
+      .hero-visual, .hero-visual img { height: 350px; }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid img, .gallery-grid img:nth-child(2) { height: 330px; }
+      .gallery-grid img:last-child { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little beauty, a lot of love <span class="bow">✳</span> Запис відкрито</div>
+  <header>
+    <nav class="nav" aria-label="Головна навігація">
+      <a class="brand" href="#home">BOWSIA<small>BEAUTY STUDIO</small></a>
+      <button class="menu-toggle" aria-label="Відкрити меню" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">Про нас</a><a href="#services">Послуги</a><a href="#gallery">Галерея</a><a href="#contact">Контакти</a>
+      </div>
+      <a class="nav-cta" href="#contact">Записатися</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">Your moment of beauty</div>
+        <h1>BOWSIA<span>BEAUTY STUDIO</span></h1>
+        <p class="hero-copy">Маленькі деталі створюють великий настрій. Простір, де турбота про себе стає особливим ритуалом.</p>
+        <div class="hero-actions">
+          <a class="button" href="#contact">Записатися на візит</a>
+          <a class="text-link" href="#services">Переглянути послуги</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="images/photo_2026-07-07_18-34-04.jpg" alt="Естетичний манікюр у ніжних відтінках">
+        <div class="hero-stamp">beauty<br>in every<br>detail ✳</div>
+      </div>
+    </section>
+
+    <div class="marquee"><span>BEAUTY IN EVERY DETAIL ✳ YOUR TIME ✳ YOUR STYLE ✳ BOWSIA STUDIO ✳ BEAUTY IN EVERY DETAIL ✳ YOUR TIME ✳ YOUR STYLE ✳ BOWSIA STUDIO ✳ </span></div>
+
+    <section id="about">
+      <div class="section-inner about-grid">
+        <div class="about-image">
+          <img src="images/Знімок екрана 2026-12-24 025220.jpg" alt="Деталі догляду та манікюру">
+          <div class="about-note">A soft place to feel lovely</div>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">The BOWSIA feeling</div>
+          <h2>Краса —<br>у відчуттях.</h2>
+          <p>BOWSIA STUDIO — це не лише про красиві нігті. Це про час для себе, уважність до деталей і відчуття, з яким хочеться повертатися.</p>
+          <p>Ми віримо, що догляд не повинен бути поспіхом. Тут важливі комфорт, акуратність і результат, який підкреслює саме тебе.</p>
+          <div class="signature">with love, BOWSIA</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="eyebrow">What we do</div>
+          <h2>Послуги студії</h2>
+          <p>Обери свій маленький beauty-ритуал. Перелік і вартість нижче — демонстраційні, їх можна замінити на актуальний прайс.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-number">01 /</div><h3>Манікюр</h3>
+            <p>Охайна форма, делікатна обробка та увага до кожної деталі.</p>
+            <span class="service-price">від [ціна] грн</span>
+          </article>
+          <article class="service-card">
+            <div class="service-number">02 /</div><h3>Покриття</h3>
+            <p>Однотонне покриття, нюдові відтінки або колір під твій настрій.</p>
+            <span class="service-price">від [ціна] грн</span>
+          </article>
+          <article class="service-card">
+            <div class="service-number">03 /</div><h3>Дизайн</h3>
+            <p>Мінімалістичні акценти, ніжні деталі та індивідуальні ідеї.</p>
+            <span class="service-price">від [ціна] грн</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="eyebrow">A little inspiration</div>
+          <h2>Естетика в деталях</h2>
+          <p>Тут з'являться ваші роботи, улюблені відтінки та атмосфера BOWSIA.</p>
+        </div>
+        <div class="gallery-grid">
+          <img src="images/Знімок екрана 2026-12-24 025037.jpg" alt="Темний манікюр з срібним дизайном" loading="lazy">
+          <img src="images/photo_2026-12-22_19-32-55.jpg" alt="Мінімалістичний чорно-білий дизайн" loading="lazy">
+          <img src="images/Знімок екрана 2026-12-24 025410.jpg" alt="Ніжний акцентний манікюр" loading="lazy">
+          <img src="images/photo_2026-07-07_18-34-05 (2).jpg" alt="Темний манікюр з срібним дизайном" loading="lazy">
+          <img src="images/photo_2026-07-07_18-34-05.jpg" alt="Мінімалістичний чорно-білий дизайн" loading="lazy">
+          <img src="images/photo_2026-07-07_18-34-05 (3).jpg" alt="Ніжний акцентний манікюр" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <div class="quote">
+      <small>A reminder from BOWSIA</small>
+      <blockquote>“Твій час для себе — не розкіш. Це маленька любов до себе щодня.”</blockquote>
+      <span class="bow">୨୧</span>
+    </div>
+
+    <section id="contact">
+      <div class="section-inner booking-grid">
+        <div class="booking-copy">
+          <div class="eyebrow">Let's make time for you</div>
+          <h2>До зустрічі<br>у BOWSIA.</h2>
+          <p>Залиш заявку, і ми зв'яжемося з тобою, щоб узгодити зручний час. Також можна написати нам у соцмережах.</p>
+          <div class="contact-list">
+            <div><span>Адреса</span>[Вкажіть адресу студії]</div>
+            <div><span>Графік роботи</span>[Вкажіть дні та години роботи]</div>
+            <div><span>Instagram</span><a href="https://www.instagram.com/_manic_ure_06/" target="_blank" rel="noopener">@bowsia.studio — замініть на ваш профіль</a></div>
+            <div><span>Телефон</span>[Ваш номер телефону]</div>
+          </div>
+        </div>
+        <form id="bookingForm">
+          <label>Ваше ім'я<input name="name" autocomplete="name" placeholder="Як до вас звертатися?" required></label>
+          <label>Номер телефону<input name="phone" type="tel" autocomplete="tel" placeholder="+380 ..." required></label>
+          <label>Бажана послуга
+            <select name="service">
+              <option>Манікюр</option><option>Манікюр + покриття</option><option>Дизайн</option><option>Потрібна консультація</option>
+            </select>
+          </label>
+          <label>Побажання<textarea name="message" placeholder="Зручний день, час або деталі..."></textarea></label>
+          <button class="button" type="submit">Підготувати заявку</button>
+          <p class="form-note">Демонстраційна форма: після заповнення відкриється поштовий клієнт із підготовленим повідомленням. Для реального онлайн-запису її потрібно під'єднати до сервісу бронювання або бекенду.</p>
+          <p class="form-note" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">BOWSIA<small>BEAUTY STUDIO</small></div>
+      <div class="footer-links"><a href="#about">Про нас</a><a href="#services">Послуги</a><a href="#gallery">Галерея</a><a href="#contact">Запис</a></div>
+      <div>୨୧</div>
+    </div>
+    <div class="copyright">© <span id="year"></span> BOWSIA STUDIO. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('#navLinks');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.textContent = '☰';
+    }));
+    document.querySelector('#year').textContent = new Date().getFullYear();
+
+    document.querySelector('#bookingForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const subject = encodeURIComponent('Запис до BOWSIA STUDIO');
+      const body = encodeURIComponent(
+        `Ім'я: ${data.get('name')}\nТелефон: ${data.get('phone')}\nПослуга: ${data.get('service')}\nПобажання: ${data.get('message') || 'Не вказано'}`
+      );
+      // Замініть адресу нижче на реальну пошту студії.
+      window.location.href = `mailto:YOUR-EMAIL@example.com?subject=${subject}&body=${body}`;
+      document.querySelector('#formStatus').textContent = 'Поштова програма має відкритися з підготовленою заявкою. Додайте реальну адресу електронної пошти в коді.';
+    });
+  </script>
+</body>
+</html>
