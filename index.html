@@ -181,17 +181,17 @@
           <article class="service-card">
             <div class="service-number">01 /</div><h3>Манікюр</h3>
             <p>Охайна форма, делікатна обробка та увага до кожної деталі.</p>
-            <span class="service-price">від [ціна] грн</span>
+            <span class="service-price">від 250 грн - до 450 грн</span>
           </article>
           <article class="service-card">
-            <div class="service-number">02 /</div><h3>Покриття</h3>
-            <p>Однотонне покриття, нюдові відтінки або колір під твій настрій.</p>
-            <span class="service-price">від [ціна] грн</span>
+            <div class="service-number">02 /</div><h3>Додаткові послуги</h3>
+            <p>Догляд за нігтями, зняття покриття та інші деталі для бездоганного результату.</p>
+            <span class="service-price">від 30 грн - до 100  грн</span>
           </article>
           <article class="service-card">
-            <div class="service-number">03 /</div><h3>Дизайн</h3>
-            <p>Мінімалістичні акценти, ніжні деталі та індивідуальні ідеї.</p>
-            <span class="service-price">від [ціна] грн</span>
+            <div class="service-number">03 /</div><h3>Нарощування нігтів</h3>
+            <p>Бажана довжина та форма нігтів із природним виглядом і витонченою естетикою.</p>
+            <span class="service-price">від 550 грн - до 750 грн</span>
           </article>
         </div>
       </div>
@@ -228,10 +228,11 @@
           <h2>До зустрічі<br>у BOWSIA.</h2>
           <p>Залиш заявку, і ми зв'яжемося з тобою, щоб узгодити зручний час. Також можна написати нам у соцмережах.</p>
           <div class="contact-list">
-            <div><span>Адреса</span>[Вкажіть адресу студії]</div>
-            <div><span>Графік роботи</span>[Вкажіть дні та години роботи]</div>
-            <div><span>Instagram</span><a href="https://www.instagram.com/_manic_ure_06/" target="_blank" rel="noopener">@bowsia.studio — замініть на ваш профіль</a></div>
-            <div><span>Телефон</span>[Ваш номер телефону]</div>
+            <div><span>Адреса</span>м.Житомир, вул. Короленка, 4</div>
+            <div><span>Дати прийому</span>з 04.01.27 до 15.01.27</div>
+            <div><span>Графік роботи</span>09:00 - 20:00</div>
+            <div><span>Instagram</span><a href="https://www.instagram.com/_manic_ure_06/" target="_blank" rel="noopener">@bowsia.studio</a></div>
+            <div><span>Телефон</span><a href="tel:+380 96 533 1777">+380 96 533 1777</a></div>
           </div>
         </div>
         <form id="bookingForm">
@@ -243,7 +244,7 @@
             </select>
           </label>
           <label>Побажання<textarea name="message" placeholder="Зручний день, час або деталі..."></textarea></label>
-          <button class="button" type="submit">Підготувати заявку</button>
+          <button class="button" type="submit">Відправити заявку</button>
           <p class="form-note">Демонстраційна форма: після заповнення відкриється поштовий клієнт із підготовленим повідомленням. Для реального онлайн-запису її потрібно під'єднати до сервісу бронювання або бекенду.</p>
           <p class="form-note" id="formStatus" aria-live="polite"></p>
         </form>
@@ -283,7 +284,7 @@
         `Ім'я: ${data.get('name')}\nТелефон: ${data.get('phone')}\nПослуга: ${data.get('service')}\nПобажання: ${data.get('message') || 'Не вказано'}`
       );
       // Замініть адресу нижче на реальну пошту студії.
-      window.location.href = `mailto:YOUR-EMAIL@example.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:ahmaruk28@gmail.com?subject=${subject}&body=${body}`;
       document.querySelector('#formStatus').textContent = 'Поштова програма має відкритися з підготовленою заявкою. Додайте реальну адресу електронної пошти в коді.';
     });
   </script>
