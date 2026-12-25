@@ -48,6 +48,23 @@
     .hero-stamp { position: absolute; right: -17px; bottom: 42px; z-index: 3; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--rose-dark); font-family: var(--serif); font-size: 13px; text-align: center; line-height: 1.4; transform: rotate(9deg); }
     .marquee { padding: 18px 0; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); white-space: nowrap; color: var(--rose-dark); font-family: var(--serif); font-size: 19px; letter-spacing: .14em; }
     .marquee span { display: inline-block; padding-left: 35px; animation: drift 28s linear infinite; }
+
+    .booking-date-time {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .booking-date-time label {
+      min-width: 0;
+    }
+
+    @media (max-width: 430px) {
+      .booking-date-time {
+        gap: 12px;
+      }
+    }
+
     @keyframes drift { to { transform: translateX(-50%); } }
     section { padding: 105px 5vw; }
     .section-inner { max-width: 1160px; margin: auto; }
@@ -238,12 +255,55 @@
         <form id="bookingForm">
           <label>Ваше ім'я<input name="name" autocomplete="name" placeholder="Як до вас звертатися?" required></label>
           <label>Номер телефону<input name="phone" type="tel" autocomplete="tel" placeholder="+380 ..." required></label>
-          <label>Бажана послуга
-            <select name="service">
-              <option>Манікюр</option><option>Манікюр + покриття</option><option>Дизайн</option><option>Потрібна консультація</option>
+          <label for="service-price">Бажана послуга
+            <select id="service-price" тфьу name="service">
+
+              <!-- ОСНОВНІ ПОСЛУГИ -->
+              <option value="450">Манікюр + гель-лак + укріплення — 450 грн</option> 
+              <option value="400">Манікюр + гель-лак (1 колір) — 400 грн</option>
+              <option value="350">Манікюр + прозора база — 350 грн</option>
+              <option value="250">Комбінований манікюр без покриття — 250 грн</option>
+              <option value="550">Нарощування (коротка довжина) — 550 грн</option>
+              <option value="650">Нарощування (середня довжина) — 650 грн</option>
+              <option value="750">Нарощування (довга довжина) — 750 грн</option>
+              <option value="300">Чоловічий манікюр — 300 грн</option>
+
+              <!-- ДОДАТКОВІ ПОСЛУГИ -->
+              <option value="100">Зняття старого покриття без нового — 100 грн</option>
+              <option value="50">Зняття чужого покриття перед манікюром — 50 грн</option>
+              <option value="100">Зміцнення натуральних нігтів — 100 грн</option>
+              <option value="30">Ремонт одного нігтя — від 30 грн</option>
+              <option value="50">Ремонт одного нарощеного нігтя — 50 грн</option>
+              <option value="50">Додаткове вирівнювання — 50 грн</option>
+              <option value="500">Корекція нарощених нігтів — 500 грн</option>
+
             </select>
           </label>
-          <label>Побажання<textarea name="message" placeholder="Зручний день, час або деталі..."></textarea></label>
+
+            <div class="booking-date-time">
+              <label>Дата запису
+                <input name="date" type="date" required>
+              </label>
+            
+              <label>Час запису
+                <select name="time" required>
+                  <option value="" disabled selected>Оберіть час</option>
+                  <option>09:00</option>
+                  <option>10:00</option>
+                  <option>11:00</option>
+                  <option>12:00</option>
+                  <option>13:00</option>
+                  <option>14:00</option>
+                  <option>15:00</option>
+                  <option>16:00</option>
+                  <option>17:00</option>
+                  <option>18:00</option>
+                  <option>19:00</option>
+                </select>
+              </label>
+            </div>
+
+          <label>Побажання<textarea name="message" placeholder="Додаткова послуга або деталі..."></textarea></label>
           <button class="button" type="submit">Відправити заявку</button>
           <p class="form-note">Залиште заявку, і ми зв'яжемося з вами для підтвердження запису.</p>
           <p class="form-note" id="formStatus" aria-live="polite"></p>
@@ -261,46 +321,114 @@
     <div class="copyright">© <span id="year"></span> BOWSIA STUDIO. ALL RIGHTS RESERVED.</div>
   </footer>
 
-  <script>
-    const menuButton = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('#navLinks');
-    menuButton.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-      menuButton.textContent = isOpen ? '×' : '☰';
-    });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+
+<script>
+  // Мобільне меню
+  const menuButton = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('#navLinks');
+
+  menuButton.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+    menuButton.textContent = isOpen ? '×' : '☰';
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
       navLinks.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
       menuButton.textContent = '☰';
-    }));
-    document.querySelector('#year').textContent = new Date().getFullYear();
-
-    document.querySelector('#bookingForm').addEventListener('submit', event => {
-      event.preventDefault();
-      const data = new FormData(event.currentTarget);
-      const subject = encodeURIComponent('Запис до BOWSIA STUDIO');
-      const body = encodeURIComponent(
-        `Ім'я: ${data.get('name')}\nТелефон: ${data.get('phone')}\nПослуга: ${data.get('service')}\nПобажання: ${data.get('message') || 'Не вказано'}`
-      );
-
-      document.querySelector('#bookingForm').addEventListener('submit', event => {
-        event.preventDefault();
-        const data = new FormData(event.currentTarget);
-
-        const subject = encodeURIComponent('Запис до BOWSIA STUDIO');
-        const body = encodeURIComponent(
-          `Ім'я: ${data.get('name')}\nТелефон: ${data.get('phone')}\nПослуга: ${data.get('service')}\nПобажання: ${data.get('message') || 'Не вказано'}`
-        );
-
-        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=ahmaruk28@gmail.com&su=${subject}&body=${body}`;
-
-        window.open(gmailUrl, '_blank');
-
-        document.querySelector('#formStatus').textContent =
-          'Заявку підготовлено. Перевірте нову вкладку Gmail для відправлення.';
-      });
     });
-  </script>
+  });
+
+  // Автоматичний рік у футері
+  document.querySelector('#year').textContent =
+    new Date().getFullYear();
+
+
+  // Форма запису
+  const bookingForm = document.querySelector('#bookingForm');
+  const dateInput = bookingForm.querySelector('[name="date"]');
+
+  // Забороняємо вибирати минулі дати
+  const today = new Date();
+
+  const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().split('T')[0];
+
+  dateInput.min = localToday;
+
+
+  bookingForm.addEventListener('submit', event => {
+    event.preventDefault();
+
+    // Перевіряємо обов'язкові поля
+    if (!bookingForm.reportValidity()) return;
+
+    const data = new FormData(bookingForm);
+
+    // Отримуємо дату та час із форми
+    const selectedDate = data.get('date');
+    const selectedTime = data.get('time');
+
+    // Перетворюємо дату з YYYY-MM-DD у DD.MM.YYYY
+    const [year, month, day] = selectedDate.split('-');
+    const formattedDate = `${day}.${month}.${year}`;
+
+    // Поштова адреса студії
+    const email = 'ahmaruk28@gmail.com';
+
+    // Тема листа
+    const subject =
+      `Запис до BOWSIA STUDIO — ${formattedDate} о ${selectedTime}`;
+
+    //Бажана послуга
+    const serviceElement = document.getElementById('service-price');
+    const selectedService = serviceElement.selectedOptions[0].textContent;
+
+    // Текст листа
+    const message =
+      `Ім'я: ${data.get('name')}\n` +
+      `Телефон: ${data.get('phone')}\n` +
+      `Послуга: ${selectedService}\n` +
+      `Бажана дата: ${formattedDate}\n` +
+      `Бажаний час: ${selectedTime}\n` +
+      `Побажання: ${data.get('message') || 'Не вказано'}\n\n` +
+      `Примітка: дата й час очікують підтвердження студією.`;
+
+    const encodedSubject = encodeURIComponent(subject);
+    const encodedBody = encodeURIComponent(message);
+
+    // Визначаємо мобільний пристрій
+    const isMobile =
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' &&
+       navigator.maxTouchPoints > 1);
+
+    if (isMobile) {
+
+      // Телефон: відкриваємо поштову програму
+      window.location.href =
+        `mailto:${email}?subject=${encodedSubject}&body=${encodedBody}`;
+
+      document.querySelector('#formStatus').textContent =
+        'Відкриваємо поштову програму з підготовленою заявкою.';
+
+    } else {
+
+      // Комп'ютер: відкриваємо Gmail
+      const gmailUrl =
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodedSubject}&body=${encodedBody}`;
+
+      window.open(gmailUrl, '_blank');
+
+      document.querySelector('#formStatus').textContent =
+        'Заявку підготовлено. Перевірте нову вкладку Gmail для відправлення.';
+    }
+  });
+</script>
+
+  
 </body>
 </html>
