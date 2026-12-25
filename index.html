@@ -245,7 +245,7 @@
           </label>
           <label>Побажання<textarea name="message" placeholder="Зручний день, час або деталі..."></textarea></label>
           <button class="button" type="submit">Відправити заявку</button>
-          <p class="form-note">Демонстраційна форма: після заповнення відкриється поштовий клієнт із підготовленим повідомленням. Для реального онлайн-запису її потрібно під'єднати до сервісу бронювання або бекенду.</p>
+          <p class="form-note">Залиште заявку, і ми зв'яжемося з вами для підтвердження запису.</p>
           <p class="form-note" id="formStatus" aria-live="polite"></p>
         </form>
       </div>
@@ -283,9 +283,23 @@
       const body = encodeURIComponent(
         `Ім'я: ${data.get('name')}\nТелефон: ${data.get('phone')}\nПослуга: ${data.get('service')}\nПобажання: ${data.get('message') || 'Не вказано'}`
       );
-      // Замініть адресу нижче на реальну пошту студії.
-      window.location.href = `mailto:ahmaruk28@gmail.com?subject=${subject}&body=${body}`;
-      document.querySelector('#formStatus').textContent = 'Поштова програма має відкритися з підготовленою заявкою. Додайте реальну адресу електронної пошти в коді.';
+
+      document.querySelector('#bookingForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+
+        const subject = encodeURIComponent('Запис до BOWSIA STUDIO');
+        const body = encodeURIComponent(
+          `Ім'я: ${data.get('name')}\nТелефон: ${data.get('phone')}\nПослуга: ${data.get('service')}\nПобажання: ${data.get('message') || 'Не вказано'}`
+        );
+
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=ahmaruk28@gmail.com&su=${subject}&body=${body}`;
+
+        window.open(gmailUrl, '_blank');
+
+        document.querySelector('#formStatus').textContent =
+          'Заявку підготовлено. Перевірте нову вкладку Gmail для відправлення.';
+      });
     });
   </script>
 </body>
