@@ -65,6 +65,181 @@
       }
     }
 
+
+    /* Контейнер основних послуг */
+    .main-service-dropdown {
+      position: relative;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* Назва категорії */
+    .main-service-dropdown > label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    /* Випадаючий список */
+    .main-service-dropdown select {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px 42px 14px 16px;
+    
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background-color: rgba(248,243,239,.92);
+    
+      font-size: 14px;
+      line-height: 1.4;
+      color: #333;
+    
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    /* Стрілочка */
+    .main-service-dropdown::after {
+      content: "⌄";
+      position: absolute;
+      right: 16px;
+      bottom: 13px;
+    
+      font-size: 18px;
+      color: #555;
+      pointer-events: none;
+    }
+
+    /* Ефект наведення */
+    .main-service-dropdown select:hover {
+      border-color: #b88a9c;
+    }
+
+    /* Виділення при натисканні */
+    .main-service-dropdown select:focus {
+      outline: none;
+      border-color: #b88a9c;
+      box-shadow: 0 0 0 3px rgba(184, 138, 156, 0.12);
+    }
+
+    /* Колір placeholder */
+    .main-service-dropdown select:invalid {
+      color: #888;
+    }
+
+    /* Варіанти */
+    .main-service-dropdown select option {
+      color: #333;
+      background: #fff;
+    }
+
+    
+    /* Контейнер випадаючого меню */
+    .design-dropdown {
+      position: relative;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* Саме меню */
+    .design-dropdown details {
+      position: relative;
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: rgba(248,243,239,.92);
+    }
+
+    /* Заголовок меню */
+    .design-dropdown summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      cursor: pointer;
+      list-style: none;
+      box-sizing: border-box;
+      user-select: none;
+
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 400;
+      color: #444;
+
+    }
+
+    /* Прибираємо стандартну стрілку */
+    .design-dropdown summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Власна стрілка */
+    .design-dropdown summary::after {
+      content: "⌄";
+      font-size: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    /* Поворот стрілки при відкритті */
+    .design-dropdown details[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    /* Список варіантів */
+    .design-dropdown details label {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 16px;
+      margin: 0;
+      border-top: 1px solid #eee;
+      cursor: pointer;
+      line-height: 1.4;
+
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0.1px;
+      color: #444;
+    }
+
+    /* Самі прапорці */
+    .design-dropdown details label input[type="checkbox"] {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: #b88a9c;
+
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Текст варіантів */
+    .design-dropdown details label {
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Наведення на варіант */
+    .design-dropdown details label:hover {
+      background: #faf6f8;
+    }
+
+    /* Останній пункт меню */
+    .design-dropdown details label:last-child {
+      border-radius: 0 0 10px 10px;
+    }
+
+
     @keyframes drift { to { transform: translateX(-50%); } }
     section { padding: 105px 5vw; }
     .section-inner { max-width: 1160px; margin: auto; }
@@ -96,7 +271,7 @@
     .contact-list { margin-top: 35px; display: grid; gap: 17px; font-size: 12px; }
     .contact-list span { display: block; color: var(--rose-dark); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 5px; }
     form { display: grid; gap: 17px; }
-    label { display: grid; gap: 8px; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .label { display: grid; gap: 8px; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
     input, select, textarea { width: 100%; border: 0; border-bottom: 1px solid var(--line); padding: 12px 0; background: transparent; color: var(--ink); font: 14px var(--sans); outline: none; border-radius: 0; }
     input:focus, select:focus, textarea:focus { border-color: var(--rose-dark); }
     textarea { min-height: 80px; resize: vertical; }
@@ -253,13 +428,22 @@
           </div>
         </div>
         <form id="bookingForm">
-          <label>Ваше ім'я<input name="name" autocomplete="name" placeholder="Як до вас звертатися?" required></label>
-          <label>Номер телефону<input name="phone" type="tel" autocomplete="tel" placeholder="+380 ..." required></label>
-          <label for="service-price">Бажана послуга
-            <select id="service-price" тфьу name="service">
+          <div>
+            <label class="label">Ваше ім'я</label>
+            <input name="name" autocomplete="name" placeholder="Як до вас звертатися?" required>
+          </div>
 
-              <!-- ОСНОВНІ ПОСЛУГИ -->
-              <option value="450">Манікюр + гель-лак + укріплення — 450 грн</option> 
+          <div> 
+            <label class="label">Номер телефону</label>
+            <input name="phone" type="tel" autocomplete="tel" placeholder="+380 ..." required>
+          </div>
+
+          <div class="main-service-dropdown">
+          <label class="label" for="service-price">Основні послуги</label>
+            <select id="service-price" name="service" required>
+              <option value="" disabled selected>Оберіть послугу</option>
+            
+              <option value="450">Манікюр + гель-лак + укріплення — 450 грн</option>
               <option value="400">Манікюр + гель-лак (1 колір) — 400 грн</option>
               <option value="350">Манікюр + прозора база — 350 грн</option>
               <option value="250">Комбінований манікюр без покриття — 250 грн</option>
@@ -267,25 +451,49 @@
               <option value="650">Нарощування (середня довжина) — 650 грн</option>
               <option value="750">Нарощування (довга довжина) — 750 грн</option>
               <option value="300">Чоловічий манікюр — 300 грн</option>
-
-              <!-- ДОДАТКОВІ ПОСЛУГИ -->
-              <option value="100">Зняття старого покриття без нового — 100 грн</option>
-              <option value="50">Зняття чужого покриття перед манікюром — 50 грн</option>
-              <option value="100">Зміцнення натуральних нігтів — 100 грн</option>
-              <option value="30">Ремонт одного нігтя — від 30 грн</option>
-              <option value="50">Ремонт одного нарощеного нігтя — 50 грн</option>
-              <option value="50">Додаткове вирівнювання — 50 грн</option>
-              <option value="500">Корекція нарощених нігтів — 500 грн</option>
-
             </select>
-          </label>
+          </div>
+          
+          <div>
+            <label class="label">Дизайн нігтів</label>  
+            <div class="design-dropdown">
+              <details>
+                <summary>Оберіть дизайн нігтів</summary>
+              
+                <label>
+                  <input type="checkbox" name="service-design" value="20">
+                  Простий дизайн (1–2 нігті) — від 20 грн
+                </label>
+              
+                <label>
+                  <input type="checkbox" name="service-design" value="50">
+                  Дизайн 4–5 нігтів — 50 грн
+                </label>
+              
+                <label>
+                  <input type="checkbox" name="service-design" value="100">
+                  Френч — 100 грн
+                </label>
+              
+                <label>
+                  <input type="checkbox" name="service-design" value="50">
+                  Втирка / стемпінг — 50 грн
+                </label>
+              
+                <label>
+                  <input type="checkbox" name="service-design" value="100">
+                  Складний дизайн — від 100 грн
+                </label>
+              </details>
+            </div>
+          </div>
 
-            <div class="booking-date-time">
-              <label>Дата запису
+          <div class="booking-date-time">
+            <label class="label">Дата запису
                 <input name="date" type="date" required>
-              </label>
-            
-              <label>Час запису
+            </label>
+          
+            <label class="label">Час запису
                 <select name="time" required>
                   <option value="" disabled selected>Оберіть час</option>
                   <option>09:00</option>
@@ -300,10 +508,13 @@
                   <option>18:00</option>
                   <option>19:00</option>
                 </select>
-              </label>
-            </div>
+            </label>
+          </div>
 
-          <label>Побажання<textarea name="message" placeholder="Додаткова послуга або деталі..."></textarea></label>
+          <div>
+            <label class="label">Побажання</label>
+            <textarea name="message" placeholder="Додаткова послуга або деталі..."></textarea>
+          </div>
           <button class="button" type="submit">Відправити заявку</button>
           <p class="form-note">Залиште заявку, і ми зв'яжемося з вами для підтвердження запису.</p>
           <p class="form-note" id="formStatus" aria-live="polite"></p>
@@ -322,112 +533,145 @@
   </footer>
 
 
-<script>
-  // Мобільне меню
-  const menuButton = document.querySelector('.menu-toggle');
-  const navLinks = document.querySelector('#navLinks');
+  <script>
+    // Мобільне меню
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('#navLinks');
 
-  menuButton.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    menuButton.setAttribute('aria-expanded', String(isOpen));
-    menuButton.textContent = isOpen ? '×' : '☰';
-  });
-
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.textContent = '☰';
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '×' : '☰';
     });
-  });
 
-  // Автоматичний рік у футері
-  document.querySelector('#year').textContent =
-    new Date().getFullYear();
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '☰';
+      });
+    });
 
-
-  // Форма запису
-  const bookingForm = document.querySelector('#bookingForm');
-  const dateInput = bookingForm.querySelector('[name="date"]');
-
-  // Забороняємо вибирати минулі дати
-  const today = new Date();
-
-  const localToday = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-  ).toISOString().split('T')[0];
-
-  dateInput.min = localToday;
+    // Автоматичний рік у футері
+    document.querySelector('#year').textContent =
+      new Date().getFullYear();
 
 
-  bookingForm.addEventListener('submit', event => {
-    event.preventDefault();
+    // Форма запису
+    const bookingForm = document.querySelector('#bookingForm');
 
-    // Перевіряємо обов'язкові поля
-    if (!bookingForm.reportValidity()) return;
-
-    const data = new FormData(bookingForm);
-
-    // Отримуємо дату та час із форми
-    const selectedDate = data.get('date');
-    const selectedTime = data.get('time');
-
-    // Перетворюємо дату з YYYY-MM-DD у DD.MM.YYYY
-    const [year, month, day] = selectedDate.split('-');
-    const formattedDate = `${day}.${month}.${year}`;
-
-    // Поштова адреса студії
-    const email = 'ahmaruk28@gmail.com';
-
-    // Тема листа
-    const subject =
-      `Запис до BOWSIA STUDIO — ${formattedDate} о ${selectedTime}`;
-
-    //Бажана послуга
-    const serviceElement = document.getElementById('service-price');
-    const selectedService = serviceElement.selectedOptions[0].textContent;
-
-    // Текст листа
-    const message =
-      `Ім'я: ${data.get('name')}\n` +
-      `Телефон: ${data.get('phone')}\n` +
-      `Послуга: ${selectedService}\n` +
-      `Бажана дата: ${formattedDate}\n` +
-      `Бажаний час: ${selectedTime}\n` +
-      `Побажання: ${data.get('message') || 'Не вказано'}\n\n` +
-      `Примітка: дата й час очікують підтвердження студією.`;
-
-    const encodedSubject = encodeURIComponent(subject);
-    const encodedBody = encodeURIComponent(message);
-
-    // Визначаємо мобільний пристрій
-    const isMobile =
-      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' &&
-       navigator.maxTouchPoints > 1);
-
-    if (isMobile) {
-
-      // Телефон: відкриваємо поштову програму
-      window.location.href =
-        `mailto:${email}?subject=${encodedSubject}&body=${encodedBody}`;
-
-      document.querySelector('#formStatus').textContent =
-        'Відкриваємо поштову програму з підготовленою заявкою.';
-
-    } else {
-
-      // Комп'ютер: відкриваємо Gmail
-      const gmailUrl =
-        `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodedSubject}&body=${encodedBody}`;
-
-      window.open(gmailUrl, '_blank');
-
-      document.querySelector('#formStatus').textContent =
-        'Заявку підготовлено. Перевірте нову вкладку Gmail для відправлення.';
+    if (bookingForm) {
+    
+      const dateInput = bookingForm.querySelector('[name="date"]');
+    
+      if (dateInput) {
+        // Забороняємо вибирати минулі дати
+        const today = new Date();
+      
+        const localToday = new Date(
+          today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split('T')[0];
+      
+        dateInput.min = localToday;
+      }
+    
+      bookingForm.addEventListener('submit', event => {
+        event.preventDefault();
+      
+        // Перевірка обов'язкових полів
+        if (!bookingForm.reportValidity()) return;
+      
+        const data = new FormData(bookingForm);
+      
+        // Дата та час
+        const selectedDate = data.get('date');
+        const selectedTime = data.get('time');
+      
+        const [year, month, day] = selectedDate.split('-');
+        const formattedDate = `${day}.${month}.${year}`;
+      
+        // Основна послуга
+        const mainService = bookingForm.querySelector('#service-price');
+      
+        const mainServiceName =
+          mainService.selectedOptions[0]?.textContent.trim() || 'Не обрано';
+      
+        // Вибраний дизайн
+        const selectedDesigns = bookingForm.querySelectorAll(
+          'input[name="service-design"]:checked'
+        );
+      
+        // Формуємо список послуг
+        const services = [
+          mainServiceName,
+          ...Array.from(selectedDesigns).map(item =>
+            item.closest('label').textContent.trim()
+          )
+        ];
+      
+        // Рахуємо загальну вартість
+        const totalPrice =
+          Number(mainService.value || 0) +
+          Array.from(selectedDesigns).reduce(
+            (sum, item) => sum + Number(item.value),
+            0
+          );
+      
+        // Формуємо список для листа
+        const servicesText = services
+          .map(service => `• ${service}`)
+          .join('\n');
+      
+        // Поштова адреса
+        const email = 'ahmaruk28@gmail.com';
+      
+        // Тема листа
+        const subject =
+          `Запис до BOWSIA STUDIO — ${formattedDate} о ${selectedTime}`;
+      
+        // Текст листа
+        const message =
+          `Ім'я: ${data.get('name')}\n` +
+          `Телефон: ${data.get('phone')}\n\n` +
+          `Послуги:\n${servicesText}\n\n` +
+          `Попередня вартість: ${totalPrice} грн\n\n` +
+          `Бажана дата: ${formattedDate}\n` +
+          `Бажаний час: ${selectedTime}\n` +
+          `Побажання: ${data.get('message') || 'Не вказано'}\n\n` +
+          `Примітка: дата й час очікують підтвердження студією.`;
+      
+        const encodedSubject = encodeURIComponent(subject);
+        const encodedBody = encodeURIComponent(message);
+      
+        // Визначаємо мобільний пристрій
+        const isMobile =
+          /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' &&
+           navigator.maxTouchPoints > 1);
+      
+        if (isMobile) {
+        
+          // Мобільний пристрій: відкриваємо поштову програму
+          window.location.href =
+            `mailto:${email}?subject=${encodedSubject}&body=${encodedBody}`;
+        
+          document.querySelector('#formStatus').textContent =
+            'Заявку підготовлено. Перевірте поштову програму та натисніть «Надіслати».';
+        
+        } else {
+        
+          // Комп'ютер: відкриваємо Gmail
+          const gmailUrl =
+            `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodedSubject}&body=${encodedBody}`;
+        
+          window.open(gmailUrl, '_blank');
+        
+          document.querySelector('#formStatus').textContent =
+            'Заявку підготовлено. Перевірте вкладку Gmail та натисніть «Надіслати».';
+        }
+      });
     }
-  });
-</script>
+  </script>
 
   
 </body>
